@@ -1,0 +1,1469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vachraj Tour & Travel – Journey All Over India</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #0a2540;
+      --navy-light: #132f52;
+      --gold: #c9922a;
+      --gold-light: #e0b060;
+      --gold-pale: #f5e6c8;
+      --white: #ffffff;
+      --gray-50: #f9f8f6;
+      --gray-100: #f2f0eb;
+      --gray-600: #6b7280;
+      --text: #1a2535;
+    }
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Outfit', sans-serif;
+      color: var(--text);
+      background: #fff;
+      overflow-x: hidden;
+    }
+
+    /* ─── HEADER ─── */
+    .top-bar {
+      background: var(--navy);
+      color: rgba(255,255,255,0.75);
+      font-size: 13px;
+      padding: 9px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .top-bar a { color: var(--gold-light); text-decoration: none; }
+    .top-bar span { display: flex; align-items: center; gap: 6px; }
+
+    nav {
+      background: var(--navy);
+      padding: 0 36px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 72px;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.3);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+    .logo-icon {
+      width: 44px;
+      height: 44px;
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 24px;
+      font-weight: 900;
+      color: var(--navy);
+    }
+    .logo-text { color: white; }
+    .logo-text strong { display: block; font-size: 18px; font-weight: 800; letter-spacing: 1px; line-height: 1.1; }
+    .logo-text span { font-size: 10px; letter-spacing: 3px; color: var(--gold-light); font-weight: 500; text-transform: uppercase; }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+    .nav-links a {
+      color: rgba(255,255,255,0.8);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0.3px;
+      transition: color 0.2s;
+      position: relative;
+      padding-bottom: 4px;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--gold);
+      transition: width 0.3s;
+    }
+    .nav-links a:hover { color: var(--gold-light); }
+    .nav-links a:hover::after { width: 100%; }
+
+    .nav-right { display: flex; align-items: center; gap: 20px; }
+    .nav-phone { color: var(--gold-light); font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 6px; text-decoration: none; }
+    .btn-book {
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      color: var(--navy);
+      padding: 10px 24px;
+      border-radius: 8px;
+      font-weight: 800;
+      font-size: 13px;
+      letter-spacing: 0.5px;
+      text-decoration: none;
+      transition: all 0.2s;
+      box-shadow: 0 4px 16px rgba(201,146,42,0.4);
+    }
+    .btn-book:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(201,146,42,0.5); }
+
+    .logo-img {
+      height: 56px;
+      width: auto;
+      object-fit: contain;
+      /* The logo has a dark navy bg matching the navbar */
+      border-radius: 8px;
+      transition: opacity 0.2s;
+    }
+    .logo-img:hover { opacity: 0.88; }
+
+    /* Footer logo — slightly smaller */
+    .footer-logo-img {
+      height: 60px;
+      border-radius: 10px;
+    }
+
+    /* hamburger */
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; padding: 4px; }
+    .hamburger span { width: 24px; height: 2px; background: white; border-radius: 2px; transition: all 0.3s; display: block; }
+
+    /* ─── HERO ─── */
+    .hero {
+      position: relative;
+      height: 620px;
+      overflow: hidden;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      opacity: 0;
+      transition: opacity 1.4s ease;
+    }
+    .slide.active { opacity: 1; }
+    .slide::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, rgba(10,37,64,0.45) 0%, rgba(10,37,64,0.72) 60%, rgba(10,37,64,0.88) 100%);
+    }
+
+    .hero-content {
+      position: absolute;
+      inset: 0;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 0 20px;
+      animation: fadeUp 1s ease;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-eyebrow {
+      font-size: 12px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      margin-bottom: 16px;
+      font-weight: 600;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.4rem, 6vw, 4.5rem);
+      font-weight: 900;
+      color: white;
+      line-height: 1.1;
+      margin-bottom: 16px;
+      text-shadow: 0 4px 32px rgba(0,0,0,0.3);
+    }
+
+    .hero-sub {
+      font-size: clamp(0.9rem, 1.5vw, 1.2rem);
+      color: rgba(255,255,255,0.85);
+      letter-spacing: 3px;
+      margin-bottom: 48px;
+      font-weight: 400;
+    }
+
+    .hero-divider {
+      width: 48px;
+      height: 3px;
+      background: var(--gold);
+      margin: 0 auto 32px;
+      border-radius: 2px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      color: white;
+      padding: 16px 48px;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: 0.5px;
+      text-decoration: none;
+      display: inline-block;
+      transition: all 0.3s;
+      box-shadow: 0 8px 32px rgba(201,146,42,0.35);
+      border: none;
+      cursor: pointer;
+    }
+    .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 16px 40px rgba(201,146,42,0.45); }
+
+    /* slider controls */
+    .slide-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 20;
+      background: rgba(255,255,255,0.12);
+      border: 2px solid rgba(255,255,255,0.3);
+      color: white;
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      transition: all 0.3s;
+      backdrop-filter: blur(6px);
+    }
+    .slide-arrow:hover { border-color: var(--gold); background: rgba(201,146,42,0.2); }
+    .slide-arrow.left { left: 28px; }
+    .slide-arrow.right { right: 28px; }
+
+    .slide-dots {
+      position: absolute;
+      bottom: 180px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 20;
+      display: flex;
+      gap: 10px;
+    }
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.4);
+      cursor: pointer;
+      transition: all 0.4s;
+      border: none;
+    }
+    .dot.active {
+      background: var(--gold);
+      width: 28px;
+      border-radius: 5px;
+    }
+
+    /* ─── BOOKING CARD ─── */
+    .booking-card {
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 24px 64px rgba(0,0,0,0.15);
+      margin: -120px auto 0;
+      max-width: 960px;
+      padding: 36px 40px;
+      position: relative;
+      z-index: 50;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 0;
+      margin-bottom: 28px;
+      border-bottom: 2px solid #eee;
+    }
+    .tab {
+      background: none;
+      border: none;
+      padding: 12px 24px;
+      font-size: 14px;
+      font-weight: 700;
+      color: #999;
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+      margin-bottom: -2px;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Outfit', sans-serif;
+    }
+    .tab.active { color: var(--navy); border-bottom-color: var(--gold); }
+    .tab:hover { color: var(--navy); }
+
+    .booking-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr 1fr auto;
+      gap: 20px;
+      align-items: end;
+    }
+
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: #888;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .field input {
+      width: 100%;
+      border: 2px solid #eee;
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-size: 15px;
+      font-family: 'Outfit', sans-serif;
+      color: var(--text);
+      transition: all 0.2s;
+      background: #fafafa;
+    }
+    .field input:focus { outline: none; border-color: var(--gold); background: white; box-shadow: 0 0 0 4px rgba(201,146,42,0.1); }
+
+    .search-btn {
+      background: linear-gradient(135deg, var(--navy), var(--navy-light));
+      color: white;
+      border: none;
+      padding: 13px 32px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-family: 'Outfit', sans-serif;
+      white-space: nowrap;
+      box-shadow: 0 6px 20px rgba(10,37,64,0.25);
+    }
+    .search-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(10,37,64,0.35); }
+
+    /* ─── SECTIONS ─── */
+    section { padding: 96px 36px; }
+
+    .section-label {
+      font-size: 11px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 700;
+      text-align: center;
+      color: var(--navy);
+      margin-bottom: 16px;
+      line-height: 1.2;
+    }
+
+    .section-divider {
+      width: 48px;
+      height: 3px;
+      background: var(--gold);
+      margin: 0 auto 20px;
+      border-radius: 2px;
+    }
+
+    .section-desc {
+      text-align: center;
+      color: var(--gray-600);
+      font-size: 16px;
+      line-height: 1.8;
+      max-width: 640px;
+      margin: 0 auto 64px;
+    }
+
+    .container { max-width: 1180px; margin: 0 auto; }
+
+    /* ─── FLEET ─── */
+    #fleet { background: var(--gray-50); }
+
+    .fleet-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+    }
+
+    .fleet-card {
+      background: white;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.08);
+      transition: all 0.4s cubic-bezier(0.34,1.56,0.64,1);
+      border: 1px solid rgba(0,0,0,0.05);
+    }
+    .fleet-card:hover { transform: translateY(-8px); box-shadow: 0 20px 56px rgba(0,0,0,0.14); }
+
+    .fleet-img {
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s ease;
+    }
+    .fleet-card:hover .fleet-img { transform: scale(1.04); }
+    .fleet-img-wrap { overflow: hidden; }
+
+    .fleet-body { padding: 32px; }
+
+    .fleet-badge {
+      display: inline-block;
+      background: var(--gold-pale);
+      color: var(--gold);
+      padding: 6px 16px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .fleet-body h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      color: var(--navy);
+      margin-bottom: 10px;
+    }
+
+    .fleet-body p {
+      color: var(--gray-600);
+      font-size: 14px;
+      line-height: 1.8;
+      margin-bottom: 18px;
+    }
+
+    .fleet-cars {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    .car-tag {
+      background: #f0f2f5;
+      color: var(--navy);
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .link-arrow {
+      color: var(--gold);
+      font-weight: 700;
+      font-size: 14px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: gap 0.2s;
+    }
+    .link-arrow:hover { gap: 10px; }
+
+    /* ─── WHY US ─── */
+    #why { background: white; }
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+
+    .why-card {
+      text-align: center;
+      padding: 36px 24px;
+      border-radius: 16px;
+      border: 2px solid #f0f0f0;
+      transition: all 0.3s;
+    }
+    .why-card:hover {
+      border-color: rgba(201,146,42,0.3);
+      box-shadow: 0 12px 40px rgba(201,146,42,0.1);
+      transform: translateY(-4px);
+    }
+
+    .why-icon {
+      width: 68px;
+      height: 68px;
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+      font-size: 28px;
+      box-shadow: 0 8px 24px rgba(201,146,42,0.25);
+    }
+
+    .why-card h4 {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 10px;
+    }
+
+    .why-card p {
+      font-size: 14px;
+      color: var(--gray-600);
+      line-height: 1.7;
+    }
+
+    /* ─── DESTINATIONS ─── */
+    #destinations { background: var(--gray-50); }
+
+    .dest-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    .dest-card {
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+      transition: all 0.4s cubic-bezier(0.34,1.56,0.64,1);
+      background: white;
+    }
+    .dest-card:hover { transform: translateY(-10px); box-shadow: 0 24px 56px rgba(0,0,0,0.18); }
+
+    .dest-img-wrap { overflow: hidden; position: relative; }
+
+    .dest-img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s ease;
+    }
+    .dest-card:hover .dest-img { transform: scale(1.08); }
+
+    .dest-type {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      background: rgba(10,37,64,0.85);
+      color: var(--gold-light);
+      padding: 5px 14px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      backdrop-filter: blur(4px);
+    }
+
+    .dest-body { padding: 24px; }
+
+    .dest-body h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+
+    .dest-body p {
+      font-size: 14px;
+      color: var(--gray-600);
+      line-height: 1.7;
+      margin-bottom: 18px;
+    }
+
+    .btn-explore {
+      background: var(--navy);
+      color: white;
+      padding: 10px 24px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      display: inline-block;
+      transition: all 0.2s;
+    }
+    .btn-explore:hover { background: var(--gold); transform: translateX(3px); }
+
+    /* ─── STATS ─── */
+    .stats-section {
+      background: var(--navy);
+      padding: 64px 36px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .stat {
+      text-align: center;
+      padding: 24px;
+      border-right: 1px solid rgba(255,255,255,0.1);
+    }
+    .stat:last-child { border-right: none; }
+
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 3rem;
+      font-weight: 900;
+      color: var(--gold-light);
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+    .stat-label {
+      font-size: 13px;
+      color: rgba(255,255,255,0.6);
+      letter-spacing: 1px;
+      font-weight: 500;
+    }
+
+    /* ─── CONTACT ─── */
+    #contact { background: var(--navy); }
+    #contact .section-title { color: white; }
+    #contact .section-desc { color: rgba(255,255,255,0.65); }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+    }
+
+    .form-group { margin-bottom: 22px; }
+    .form-group label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.7);
+      margin-bottom: 8px;
+    }
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      background: rgba(255,255,255,0.07);
+      border: 2px solid rgba(255,255,255,0.12);
+      border-radius: 10px;
+      padding: 13px 16px;
+      font-size: 14px;
+      color: white;
+      font-family: 'Outfit', sans-serif;
+      transition: all 0.2s;
+    }
+    .form-group input::placeholder,
+    .form-group textarea::placeholder { color: rgba(255,255,255,0.35); }
+    .form-group input:focus,
+    .form-group textarea:focus { outline: none; border-color: var(--gold); background: rgba(255,255,255,0.1); }
+
+    .contact-info { display: flex; flex-direction: column; gap: 20px; }
+
+    .info-tile {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 14px;
+      padding: 24px;
+      display: flex;
+      align-items: flex-start;
+      gap: 18px;
+      transition: all 0.3s;
+    }
+    .info-tile:hover { border-color: rgba(201,146,42,0.4); background: rgba(255,255,255,0.09); }
+
+    .tile-icon {
+      width: 46px;
+      height: 46px;
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    .tile-text h5 {
+      color: white;
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .tile-text p { color: rgba(255,255,255,0.65); font-size: 14px; line-height: 1.6; }
+    .tile-text a { color: var(--gold-light); text-decoration: none; }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: #060f1a;
+      color: rgba(255,255,255,0.6);
+      padding: 64px 36px 32px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1.5fr;
+      gap: 48px;
+      max-width: 1180px;
+      margin: 0 auto 48px;
+    }
+
+    .footer-brand p {
+      font-size: 14px;
+      line-height: 1.8;
+      margin-top: 16px;
+      color: rgba(255,255,255,0.5);
+    }
+
+    footer h5 {
+      color: white;
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 20px;
+      letter-spacing: 0.3px;
+    }
+
+    footer ul { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+    footer ul li a {
+      color: rgba(255,255,255,0.55);
+      text-decoration: none;
+      font-size: 14px;
+      transition: color 0.2s;
+    }
+    footer ul li a:hover { color: var(--gold-light); }
+
+    .social-row { display: flex; gap: 12px; margin-top: 4px; }
+    .social-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: rgba(255,255,255,0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      text-decoration: none;
+      color: white;
+      transition: all 0.2s;
+    }
+    .social-btn:hover { background: var(--gold); transform: translateY(-2px); }
+
+    .footer-contact-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      color: rgba(255,255,255,0.55);
+      margin-bottom: 12px;
+    }
+    .footer-contact-item span { color: var(--gold-light); font-size: 16px; }
+    .footer-contact-item a { color: rgba(255,255,255,0.55); text-decoration: none; }
+    .footer-contact-item a:hover { color: var(--gold-light); }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding-top: 28px;
+      text-align: center;
+      font-size: 13px;
+      color: rgba(255,255,255,0.35);
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    /* ─── MOBILE NAV ─── */
+    .mobile-nav {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: var(--navy);
+      z-index: 9999;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 32px;
+    }
+    .mobile-nav.open { display: flex; }
+    .mobile-nav a {
+      color: white;
+      text-decoration: none;
+      font-size: 22px;
+      font-weight: 700;
+      transition: color 0.2s;
+    }
+    .mobile-nav a:hover { color: var(--gold-light); }
+    .mobile-close {
+      position: absolute;
+      top: 24px;
+      right: 24px;
+      background: none;
+      border: none;
+      color: white;
+      font-size: 28px;
+      cursor: pointer;
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 1024px) {
+      .booking-grid { grid-template-columns: 1fr 1fr 1fr; }
+      .search-btn { grid-column: span 3; }
+      .why-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 768px) {
+      nav { padding: 0 20px; }
+      .nav-links { display: none; }
+      .nav-phone { display: none; }
+      .hamburger { display: flex; }
+
+      .hero { height: 480px; }
+      .slide-arrow { display: none; }
+      .slide-dots { bottom: 150px; }
+
+      .booking-card { margin: -80px 16px 0; padding: 24px 20px; }
+      .booking-grid { grid-template-columns: 1fr 1fr; }
+      .search-btn { grid-column: span 2; }
+
+      section { padding: 64px 20px; }
+
+      .fleet-grid { grid-template-columns: 1fr; }
+      .why-grid { grid-template-columns: 1fr 1fr; }
+      .dest-grid { grid-template-columns: 1fr; }
+      .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .stat { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.1); }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+    }
+    
+    .whatsapp-btn{
+      position:fixed;
+      bottom:25px;
+      right:25px;
+      width:65px;
+      height:65px;
+      border-radius:50%;
+      background:#25D366;
+      color:white;
+      text-decoration:none;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      font-size:30px;
+      box-shadow:0 10px 25px rgba(0,0,0,.25);
+      z-index:9999;
+    }
+
+    @media (max-width: 480px) {
+      .booking-grid { grid-template-columns: 1fr; }
+      .search-btn { grid-column: span 1; }
+      .why-grid { grid-template-columns: 1fr; }
+      .stats-grid { grid-template-columns: 1fr 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<a href="https://wa.me/919978179384" class="whatsapp-btn" target="_blank">
+  💬
+</a>
+<body>
+
+<!-- TOP BAR -->
+<div class="top-bar">
+  <span>📍 Near Somnath Temple, Veraval – 362265, Gujarat, India</span>
+  <span>✉️ <a href="mailto:info@vachrajtravels.com">info@vachrajtravels.com</a>&nbsp;&nbsp;|&nbsp;&nbsp;📞 <a href="tel:+919978179384">+91 9978179384</a></span>
+</div>
+
+<!-- NAV -->
+<nav>
+  <a href="#home" class="logo">
+    <img src="data:image/png;base64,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" alt="Vachraj Tour & Travel" class="logo-img">
+  </a>
+
+  <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About Us</a></li>
+    <li><a href="#fleet">Our Fleet</a></li>
+    <li><a href="#destinations">Packages</a></li>
+    <li><a href="#contact">Contact Us</a></li>
+  </ul>
+
+  <div class="nav-right">
+    <a href="tel:+919978179384" class="nav-phone">📞 +91 9978179384</a>
+    <a href="#contact" class="btn-book">BOOK NOW</a>
+    <button class="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- MOBILE NAV -->
+<div class="mobile-nav" id="mobileNav">
+  <button class="mobile-close" onclick="toggleMenu()">✕</button>
+  <a href="#home" onclick="toggleMenu()">Home</a>
+  <a href="#about" onclick="toggleMenu()">About Us</a>
+  <a href="#fleet" onclick="toggleMenu()">Our Fleet</a>
+  <a href="#destinations" onclick="toggleMenu()">Packages</a>
+  <a href="#contact" onclick="toggleMenu()">Contact</a>
+  <a href="tel:+919978179384" class="btn-book">📞 Call Us</a>
+</div>
+
+<!-- HERO -->
+<section id="home" class="hero">
+  <div class="slide active" style="background-image: url('https://images.unsplash.com/photo-1564507592333-c60657ff8afd?w=1400&h=700&fit=crop')"></div>
+  <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1400&h=700&fit=crop')"></div>
+  <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1586500036706-41963de24d8b?w=1400&h=700&fit=crop')"></div>
+
+  <button class="slide-arrow left" onclick="changeSlide(-1)">‹</button>
+  <button class="slide-arrow right" onclick="changeSlide(1)">›</button>
+
+  <div class="slide-dots">
+    <button class="dot active" onclick="goSlide(0)"></button>
+    <button class="dot" onclick="goSlide(1)"></button>
+    <button class="dot" onclick="goSlide(2)"></button>
+  </div>
+
+  <div class="hero-content">
+    <p class="hero-eyebrow">Vachraj Tour &amp; Travel</p>
+    <h1>Journey All Over India</h1>
+    <div class="hero-divider"></div>
+    <p class="hero-sub">Comfortable &nbsp;|&nbsp; Reliable &nbsp;|&nbsp; Affordable</p>
+    <a href="#destinations" class="btn-primary">Explore Packages →</a>
+  </div>
+</section>
+
+<!-- BOOKING CARD -->
+<div class="booking-card">
+  <div class="tabs">
+    <button class="tab active" onclick="switchTab(0)">🚗 One Way</button>
+    <button class="tab" onclick="switchTab(1)">🔄 Round Trip</button>
+    <button class="tab" onclick="switchTab(2)">✈️ Airport Transfer</button>
+  </div>
+  <div class="booking-grid">
+    <div class="field">
+      <label>From</label>
+      <input type="text" placeholder="Departure city">
+    </div>
+    <div class="field">
+      <label>To</label>
+      <input type="text" placeholder="Destination city">
+    </div>
+    <div class="field">
+      <label>Pick-up Date</label>
+      <input type="date">
+    </div>
+    <div class="field">
+      <label>Drop-off Date</label>
+      <input type="date">
+    </div>
+    <button class="search-btn">Search Cars →</button>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about" style="padding-top: 140px; background: white;">
+  <div class="container">
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:center;">
+      <div>
+        <p class="section-label" style="text-align:left;">About Vachraj</p>
+        <h2 class="section-title" style="text-align:left; font-size:clamp(1.8rem,3vw,2.6rem);">Your Trusted Travel Partner Since Years</h2>
+        <div class="section-divider" style="margin-left:0; margin-bottom:24px;"></div>
+        <p style="color:var(--gray-600); line-height:1.9; margin-bottom:20px; font-size:15px;">
+          Vachraj Tour &amp; Travel is based near the sacred <strong>Somnath Temple, Veraval, Gujarat</strong>. We specialise in pilgrimage tours, heritage journeys, and scenic travels across India — offering every traveller a comfortable, safe, and memorable experience.
+        </p>
+        <p style="color:var(--gray-600); line-height:1.9; margin-bottom:32px; font-size:15px;">
+          Under the leadership of <strong>Solanki Ramesh Bhai (Proprietor)</strong>, our team has built a reputation of trust, reliability and personalised service. Whether you're a solo pilgrim or a large group, we have the right vehicle and the right plan for you.
+        </p>
+        <div style="display:flex;gap:16px;flex-wrap:wrap;">
+          <a href="#contact" class="btn-primary" style="border-radius:8px;padding:13px 32px;">Book a Trip</a>
+          <a href="#fleet" class="link-arrow" style="font-size:15px;padding:13px 0;">View Our Fleet →</a>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+        <img src="https://images.unsplash.com/photo-1588392382834-a891154bca4d?w=400&h=260&fit=crop" alt="Driver" style="border-radius:16px;width:100%;height:180px;object-fit:cover;">
+        <img src="https://images.unsplash.com/photo-1551963831-b3b1ca40c98e?w=400&h=260&fit=crop" alt="Family travel" style="border-radius:16px;width:100%;height:180px;object-fit:cover;margin-top:32px;">
+        <img src="https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=400&h=260&fit=crop" alt="Scenic drive" style="border-radius:16px;width:100%;height:180px;object-fit:cover;margin-top:-32px;">
+        <img src="https://images.unsplash.com/photo-1548013146-72479768bada?w=400&h=260&fit=crop" alt="India travel" style="border-radius:16px;width:100%;height:180px;object-fit:cover;">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-section">
+  <div class="stats-grid">
+    <div class="stat"><div class="stat-num">10+</div><div class="stat-label">Years of Experience</div></div>
+    <div class="stat"><div class="stat-num">5000+</div><div class="stat-label">Happy Travellers</div></div>
+    <div class="stat"><div class="stat-num">50+</div><div class="stat-label">Vehicles in Fleet</div></div>
+    <div class="stat"><div class="stat-num">200+</div><div class="stat-label">Destinations Covered</div></div>
+  </div>
+</div>
+
+<!-- FLEET -->
+<section id="fleet">
+  <div class="container">
+    <p class="section-label">Our Fleet</p>
+    <h2 class="section-title">Choose Your Perfect Ride</h2>
+    <div class="section-divider"></div>
+    <p class="section-desc">All types of rental cars available — from budget hatchbacks to luxury SUVs and premium cars</p>
+
+    <div class="fleet-grid">
+      <div class="fleet-card">
+        <div class="fleet-img-wrap">
+          <img class="fleet-img" src="https://images.unsplash.com/photo-1609521263047-f8f205293f24?w=700&h=320&fit=crop" alt="Hatchbacks and Sedans">
+        </div>
+        <div class="fleet-body">
+          <span class="fleet-badge">Economy</span>
+          <h3>Hatchbacks &amp; Sedans</h3>
+          <p>Perfect for solo travellers, couples, and small families. Excellent fuel efficiency and smooth rides on highways and city roads.</p>
+          <div class="fleet-cars">
+            <span class="car-tag">Alto</span>
+            <span class="car-tag">WagonR</span>
+            <span class="car-tag">Swift Dzire</span>
+            <span class="car-tag">Amaze</span>
+          </div>
+          <a href="#contact" class="link-arrow">Enquire Now →</a>
+        </div>
+      </div>
+
+      <div class="fleet-card">
+        <div class="fleet-img-wrap">
+          <img class="fleet-img" src="https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?w=700&h=320&fit=crop" alt="SUVs">
+        </div>
+        <div class="fleet-body">
+          <span class="fleet-badge">Family</span>
+          <h3>SUVs &amp; Multi-Purpose</h3>
+          <p>Ideal for families and small groups. Spacious interiors, powerful engines and ample luggage space for longer journeys.</p>
+          <div class="fleet-cars">
+            <span class="car-tag">Innova Crysta</span>
+            <span class="car-tag">Ertiga</span>
+            <span class="car-tag">Scorpio</span>
+            <span class="car-tag">SOV700</span>
+          </div>
+          <a href="#contact" class="link-arrow">Enquire Now →</a>
+        </div>
+      </div>
+
+      <div class="fleet-card">
+        <div class="fleet-img-wrap">
+          <img class="fleet-img" src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=700&h=320&fit=crop" alt="Luxury Cars">
+        </div>
+        <div class="fleet-body">
+          <span class="fleet-badge">Premium</span>
+          <h3>Luxury Cars</h3>
+          <p>Arrive in style with our premium fleet. Corporate travel, weddings, or special occasions — experience unmatched comfort.</p>
+          <div class="fleet-cars">
+            <span class="car-tag">Fortuner</span>
+            <span class="car-tag">BMW</span>
+          </div>
+          <a href="#contact" class="link-arrow">Enquire Now →</a>
+        </div>
+      </div>
+
+      <div class="fleet-card">
+        <div class="fleet-img-wrap">
+          <img class="fleet-img" src="https://images.unsplash.com/photo-1559297434-fae8a1916a79?w=700&h=320&fit=crop" alt="Tempo Traveller">
+        </div>
+        <div class="fleet-body">
+          <span class="fleet-badge">Groups</span>
+          <h3>Tempo Traveller &amp; Electric</h3>
+          <p>For large pilgrim groups, family outings or corporate tours. Also offering eco-friendly Electric Vehicles for sustainable travel.</p>
+          <div class="fleet-cars">
+            <span class="car-tag">Tempo Traveller</span>
+            <span class="car-tag">Electric Vehicles ⚡</span>
+          </div>
+          <a href="#contact" class="link-arrow">Enquire Now →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section id="why">
+  <div class="container">
+    <p class="section-label">Why Choose Us</p>
+    <h2 class="section-title">Why Travel With Vachraj?</h2>
+    <div class="section-divider"></div>
+    <p class="section-desc">We are committed to making your journey safe, comfortable, and truly unforgettable</p>
+
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="why-icon">🛡️</div>
+        <h4>You Can Trust</h4>
+        <p>Verified, experienced drivers with excellent safety records and regular vehicle maintenance checks.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">⚙️</div>
+        <h4>Tailored For You</h4>
+        <p>Custom packages designed around your budget, preferences, and travel timeline — flexible and personalised.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">⭐</div>
+        <h4>Safety &amp; Quality</h4>
+        <p>Well-maintained modern vehicles with GPS tracking, insurance coverage and strict safety standards.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">📞</div>
+        <h4>24/7 Support</h4>
+        <p>Round-the-clock customer service ready to assist you at every step of your journey, day or night.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DESTINATIONS -->
+<section id="destinations">
+  <div class="container">
+    <p class="section-label">Travel Updates</p>
+    <h2 class="section-title">Explore Top Destinations</h2>
+    <div class="section-divider"></div>
+    <p class="section-desc">Discover India's most sacred, scenic, and heritage destinations — handcrafted tours from Somnath</p>
+
+    <div class="dest-grid">
+      <div class="dest-card">
+        <div class="dest-img-wrap">
+          <img class="dest-img" src="https://images.unsplash.com/photo-1616510196620-6dc1f2e4a8f8?w=500&h=280&fit=crop" alt="Char Dham">
+          <span class="dest-type">Pilgrimage</span>
+        </div>
+        <div class="dest-body">
+          <h3>Char Dham Yatra</h3>
+          <p>Embark on a spiritual journey to the four sacred shrines of Uttarakhand — Yamunotri, Gangotri, Kedarnath and Badrinath.</p>
+          <a href="#contact" class="btn-explore">Explore Now →</a>
+        </div>
+      </div>
+
+      <div class="dest-card">
+        <div class="dest-img-wrap">
+          <img class="dest-img" src="https://images.unsplash.com/photo-1524492412937-b28074a5d7da?w=500&h=280&fit=crop" alt="Rajasthan">
+          <span class="dest-type">Heritage</span>
+        </div>
+        <div class="dest-body">
+          <h3>Rajasthan Heritage Tour</h3>
+          <p>Experience the royal heritage of Rajasthan — magnificent forts, golden palaces, vibrant culture and desert safaris.</p>
+          <a href="#contact" class="btn-explore">Explore Now →</a>
+        </div>
+      </div>
+
+      <div class="dest-card">
+        <div class="dest-img-wrap">
+          <img class="dest-img" src="https://images.unsplash.com/photo-1586500036706-41963de24d8b?w=500&h=280&fit=crop" alt="Kerala">
+          <span class="dest-type">Scenic</span>
+        </div>
+        <div class="dest-body">
+          <h3>Kerala Backwaters</h3>
+          <p>Cruise through serene backwaters, lush green hills and tropical beaches of God's Own Country.</p>
+          <a href="#contact" class="btn-explore">Explore Now →</a>
+        </div>
+      </div>
+
+      <div class="dest-card">
+        <div class="dest-img-wrap">
+          <img class="dest-img" src="https://images.unsplash.com/photo-1564507592333-c60657ff8afd?w=500&h=280&fit=crop" alt="Taj Mahal">
+          <span class="dest-type">Heritage</span>
+        </div>
+        <div class="dest-body">
+          <h3>Taj Mahal &amp; Agra</h3>
+          <p>Visit the eternal symbol of love at the iconic Taj Mahal and explore Agra's magnificent Mughal heritage.</p>
+          <a href="#contact" class="btn-explore">Explore Now →</a>
+        </div>
+      </div>
+
+      <div class="dest-card">
+        <div class="dest-img-wrap">
+          <img class="dest-img" src="https://images.unsplash.com/photo-1548013146-72479768bada?w=500&h=280&fit=crop" alt="Himalayas">
+          <span class="dest-type">Scenic</span>
+        </div>
+        <div class="dest-body">
+          <h3>Himalayan Adventure</h3>
+          <p>Journey through breathtaking Himalayan valleys, snow-capped peaks and tranquil hill stations of North India.</p>
+          <a href="#contact" class="btn-explore">Explore Now →</a>
+        </div>
+      </div>
+
+      <div class="dest-card">
+        <div class="dest-img-wrap">
+          <img class="dest-img" src="https://images.unsplash.com/photo-1529260830199-42c24126f198?w=500&h=280&fit=crop" alt="Jyotirlinga">
+          <span class="dest-type">Pilgrimage</span>
+        </div>
+        <div class="dest-body">
+          <h3>Jyotirlinga Circuit</h3>
+          <p>Visit all 12 sacred Jyotirlinga shrines of Lord Shiva across India — a complete pilgrimage journey from Somnath.</p>
+          <a href="#contact" class="btn-explore">Explore Now →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="testimonials">
+
+  <div class="container">
+
+    <p class="section-label">TESTIMONIALS</p>
+
+    <h2 class="section-title">
+      What Our Travelers Say
+    </h2>
+
+    <div class="section-divider"></div>
+
+    <div class="why-grid">
+
+      <div class="why-card">
+        <h4>★★★★★</h4>
+        <p>
+          Excellent Somnath Tour Service.
+          Driver was very professional.
+        </p>
+        <strong>Rajesh Patel</strong>
+      </div>
+
+      <div class="why-card">
+        <h4>★★★★★</h4>
+        <p>
+          Clean vehicle and smooth journey.
+          Highly recommended.
+        </p>
+        <strong>Meera Shah</strong>
+      </div>
+
+      <div class="why-card">
+        <h4>★★★★★</h4>
+        <p>
+          Best Gujarat package we have booked.
+        </p>
+        <strong>Viral Joshi</strong>
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <p class="section-label" style="color:var(--gold-light);">Contact Us</p>
+    <h2 class="section-title" style="color:white;">We're Here To Help You</h2>
+    <div class="section-divider"></div>
+    <p class="section-desc">Get in touch with us for queries, custom bookings, or any assistance</p>
+
+    <div class="contact-grid">
+      <div>
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" placeholder="Your full name">
+        </div>
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input type="tel" placeholder="+91 XXXXX XXXXX">
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" placeholder="your@email.com">
+        </div>
+        <div class="form-group">
+          <label>Message</label>
+          <textarea rows="5" placeholder="Tell us about your trip requirements..."></textarea>
+        </div>
+        <button class="btn-primary" style="width:100%;border-radius:10px;font-size:15px;" onclick="handleSubmit(this)">Send Message</button>
+      </div>
+
+      <div class="contact-info">
+        <div class="info-tile">
+          <div class="tile-icon">📞</div>
+          <div class="tile-text">
+            <h5>Call Us Anytime</h5>
+            <p><a href="tel:+919978179384">+91 9978179384</a></p>
+            <p>Available 24/7 for bookings &amp; support</p>
+          </div>
+        </div>
+        <div class="info-tile">
+          <div class="tile-icon">✉️</div>
+          <div class="tile-text">
+            <h5>Email Us</h5>
+            <p><a href="mailto:info@vachrajtravels.com">info@vachrajtravels.com</a></p>
+            <p>We reply within a few hours</p>
+          </div>
+        </div>
+        <div class="info-tile">
+          <div class="tile-icon">📍</div>
+          <div class="tile-text">
+            <h5>Our Location</h5>
+            <p>Near Somnath Temple, Veraval</p>
+            <p>362265, Gujarat, India</p>
+          </div>
+        </div>
+        <div class="info-tile">
+          <div class="tile-icon">🌐</div>
+          <div class="tile-text">
+            <h5>Proprietor</h5>
+            <p><strong style="color:var(--gold-light);">Solanki Ramesh Bhai</strong></p>
+            <p>www.vachrajtravels.com</p>
+          </div>
+        </div>
+        <a href="https://wa.me/919978179384" target="_blank" style="background:#25D366;color:white;border-radius:12px;padding:16px 24px;text-decoration:none;font-weight:700;font-size:15px;display:flex;align-items:center;gap:12px;justify-content:center;transition:all 0.2s;" onmouseover="this.style.background='#1ebe5d'" onmouseout="this.style.background='#25D366'">
+          💬 Chat on WhatsApp
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="logo" style="margin-bottom:0;">
+        <img src="data:image/png;base64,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" alt="Vachraj Tour & Travel" class="logo-img footer-logo-img">
+      </div>
+      <p>Your trusted partner for comfortable, reliable, and affordable travel across all over India. Journey begins near Somnath Temple, Veraval.</p>
+      <div class="social-row" style="margin-top:20px;">
+        <a href="#" class="social-btn" title="Facebook">f</a>
+        <a href="#" class="social-btn" title="Instagram">📷</a>
+        <a href="https://wa.me/919978179384" class="social-btn" title="WhatsApp">💬</a>
+        <a href="#" class="social-btn" title="YouTube">▶</a>
+      </div>
+    </div>
+
+    <div>
+      <h5>Quick Links</h5>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#fleet">Our Fleet</a></li>
+        <li><a href="#destinations">Packages</a></li>
+        <li><a href="#contact">Contact Us</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h5>Our Services</h5>
+      <ul>
+        <li><a href="#">One Way Trip</a></li>
+        <li><a href="#">Round Trip</a></li>
+        <li><a href="#">Airport Transfer</a></li>
+        <li><a href="#">Pilgrimage Tours</a></li>
+        <li><a href="#">Corporate Travel</a></li>
+        <li><a href="#">Group Tours</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h5>Contact Info</h5>
+      <div class="footer-contact-item">
+        <span>📞</span>
+        <a href="tel:+919978179384">+91 9978179384</a>
+      </div>
+      <div class="footer-contact-item">
+        <span>✉️</span>
+        <a href="mailto:info@vachrajtravels.com">info@vachrajtravels.com</a>
+      </div>
+      <div class="footer-contact-item">
+        <span>📍</span>
+        <span>Near Somnath Temple, Veraval – 362265, Gujarat</span>
+      </div>
+      <div class="footer-contact-item">
+        <span>🌐</span>
+        <a href="http://www.vachrajtravels.com">www.vachrajtravels.com</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2024 Vachraj Tour &amp; Travel. All rights reserved. &nbsp;|&nbsp; Proprietor: Solanki Ramesh Bhai &nbsp;|&nbsp; Veraval, Gujarat, India</p>
+  </div>
+
+
+  <!-- existing footer content -->
+
+  <div class="footer-bottom">
+    © 2026 Vachraj Tour & Travel. All Rights Reserved.
+  </div>
+
+  <!-- PASTE HERE -->
+  <div style="text-align:center;padding:20px;">
+    Website Designed by Jenil panchani
+    <br>
+    📞 +91 70416 72556
+  </div>
+</footer>
+
+<script>
+  // ── SLIDER ──
+  let idx = 0;
+  const slides = document.querySelectorAll('.slide');
+  const dots = document.querySelectorAll('.dot');
+
+  function goSlide(n) {
+    slides[idx].classList.remove('active');
+    dots[idx].classList.remove('active');
+    idx = (n + slides.length) % slides.length;
+    slides[idx].classList.add('active');
+    dots[idx].classList.add('active');
+  }
+
+  function changeSlide(n) { goSlide(idx + n); }
+
+  setInterval(() => changeSlide(1), 6000);
+
+  // ── TABS ──
+  function switchTab(n) {
+    document.querySelectorAll('.tab').forEach((t, i) => t.classList.toggle('active', i === n));
+  }
+
+  // ── MOBILE MENU ──
+  function toggleMenu() {
+    document.getElementById('mobileNav').classList.toggle('open');
+  }
+
+  // ── SUBMIT ──
+  function handleSubmit(btn) {
+    const orig = btn.textContent;
+    btn.textContent = 'Sending...';
+    btn.disabled = true;
+    setTimeout(() => {
+      btn.textContent = '✓ Message Sent! We\'ll contact you soon.';
+      btn.style.background = 'linear-gradient(135deg,#10b981,#059669)';
+      setTimeout(() => {
+        btn.textContent = orig;
+        btn.style.background = '';
+        btn.disabled = false;
+      }, 3500);
+    }, 1200);
+  }
+</script>
+</body>
+</html>

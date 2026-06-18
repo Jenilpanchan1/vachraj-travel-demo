@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vachraj Admin – Manage Packages</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #0a2540;
+      --navy2: #132f52;
+      --gold: #c9922a;
+      --gold-light: #e0b060;
+      --gold-pale: #fdf3e0;
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --border: #e2e6ed;
+      --text: #1a2535;
+      --muted: #6b7280;
+      --danger: #ef4444;
+      --success: #10b981;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Outfit', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+
+    /* ── SIDEBAR ── */
+    .layout { display: flex; min-height: 100vh; }
+
+    .sidebar {
+      width: 240px;
+      background: var(--navy);
+      display: flex;
+      flex-direction: column;
+      padding: 0;
+      flex-shrink: 0;
+      position: fixed;
+      top: 0; left: 0; bottom: 0;
+      z-index: 100;
+    }
+
+    .sidebar-brand {
+      padding: 24px 20px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .sidebar-brand .brand-logo {
+      display: flex; align-items: center; gap: 10px;
+    }
+    .brand-v {
+      width: 38px; height: 38px;
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 900; font-size: 20px; color: var(--navy);
+    }
+    .brand-name strong { display: block; color: white; font-size: 15px; font-weight: 800; }
+    .brand-name span { color: var(--gold-light); font-size: 10px; letter-spacing: 2px; }
+
+    .sidebar-label {
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.3);
+      padding: 24px 20px 8px;
+      font-weight: 600;
+    }
+
+    .sidebar-nav { list-style: none; padding: 0 10px; }
+    .sidebar-nav li a {
+      display: flex; align-items: center; gap: 10px;
+      padding: 11px 14px;
+      border-radius: 8px;
+      color: rgba(255,255,255,0.65);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      transition: all 0.2s;
+      margin-bottom: 2px;
+    }
+    .sidebar-nav li a:hover,
+    .sidebar-nav li a.active {
+      background: rgba(255,255,255,0.1);
+      color: white;
+    }
+    .sidebar-nav li a.active { background: rgba(201,146,42,0.2); color: var(--gold-light); }
+
+    .sidebar-footer {
+      margin-top: auto;
+      padding: 16px 20px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+    }
+    .sidebar-footer p { font-size: 12px; color: rgba(255,255,255,0.35); line-height: 1.6; }
+
+    /* ── MAIN ── */
+    .main { margin-left: 240px; flex: 1; }
+
+    .topbar {
+      background: white;
+      border-bottom: 1px solid var(--border);
+      padding: 16px 32px;
+      display: flex; align-items: center; justify-content: space-between;
+      position: sticky; top: 0; z-index: 50;
+    }
+    .topbar h1 { font-size: 20px; font-weight: 800; color: var(--navy); }
+    .topbar-right { display: flex; align-items: center; gap: 12px; }
+    .view-site-btn {
+      background: var(--navy); color: white;
+      padding: 8px 18px; border-radius: 8px;
+      text-decoration: none; font-size: 13px; font-weight: 600;
+      transition: background 0.2s;
+    }
+    .view-site-btn:hover { background: var(--navy2); }
+
+    .content { padding: 32px; }
+
+    /* ── STATS ROW ── */
+    .stats-row { display: grid; grid-template-columns: repeat(4,1fr); gap: 16px; margin-bottom: 32px; }
+
+    .stat-card {
+      background: white;
+      border-radius: 12px;
+      padding: 20px 24px;
+      border: 1px solid var(--border);
+      display: flex; align-items: center; gap: 16px;
+    }
+    .stat-icon {
+      width: 48px; height: 48px; border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 22px; flex-shrink: 0;
+    }
+    .stat-icon.gold { background: var(--gold-pale); }
+    .stat-icon.blue { background: #eff6ff; }
+    .stat-icon.green { background: #f0fdf4; }
+    .stat-icon.red { background: #fef2f2; }
+    .stat-info p { font-size: 12px; color: var(--muted); font-weight: 500; margin-bottom: 2px; }
+    .stat-info strong { font-size: 26px; font-weight: 800; color: var(--navy); }
+
+    /* ── PANELS ── */
+    .panel {
+      background: white;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      overflow: hidden;
+      margin-bottom: 28px;
+    }
+    .panel-header {
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .panel-header h2 { font-size: 16px; font-weight: 800; color: var(--navy); }
+    .panel-header p { font-size: 13px; color: var(--muted); margin-top: 2px; }
+    .panel-body { padding: 24px; }
+
+    /* ── FORM ── */
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .form-group { display: flex; flex-direction: column; gap: 6px; }
+    .form-group.full { grid-column: span 2; }
+
+    label {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    input, textarea, select {
+      border: 2px solid var(--border);
+      border-radius: 8px;
+      padding: 11px 14px;
+      font-size: 14px;
+      font-family: 'Outfit', sans-serif;
+      color: var(--text);
+      background: white;
+      transition: all 0.2s;
+      width: 100%;
+    }
+    input:focus, textarea:focus, select:focus {
+      outline: none;
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(201,146,42,0.12);
+    }
+    input::placeholder, textarea::placeholder { color: #bbb; }
+
+    .btn {
+      padding: 11px 24px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s;
+      font-family: 'Outfit', sans-serif;
+      display: inline-flex; align-items: center; gap: 8px;
+    }
+    .btn-gold { background: linear-gradient(135deg, var(--gold), var(--gold-light)); color: white; box-shadow: 0 4px 14px rgba(201,146,42,0.3); }
+    .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(201,146,42,0.4); }
+    .btn-navy { background: var(--navy); color: white; }
+    .btn-navy:hover { background: var(--navy2); }
+    .btn-danger { background: #fef2f2; color: var(--danger); border: 1px solid #fee2e2; }
+    .btn-danger:hover { background: var(--danger); color: white; }
+    .btn-sm { padding: 7px 14px; font-size: 12px; }
+    .btn-outline { background: white; border: 2px solid var(--border); color: var(--text); }
+    .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+    .form-actions { margin-top: 24px; display: flex; gap: 12px; }
+
+    /* ── PACKAGES TABLE ── */
+    .packages-grid { display: grid; gap: 16px; }
+
+    .pkg-card {
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      display: grid;
+      grid-template-columns: 56px 1fr auto;
+      gap: 16px;
+      align-items: center;
+      transition: all 0.2s;
+    }
+    .pkg-card:hover { border-color: rgba(201,146,42,0.3); box-shadow: 0 4px 16px rgba(0,0,0,0.06); }
+
+    .pkg-thumb {
+      width: 56px; height: 56px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--navy), var(--navy2));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 24px; flex-shrink: 0;
+      overflow: hidden;
+    }
+    .pkg-thumb img { width: 100%; height: 100%; object-fit: cover; }
+
+    .pkg-info h3 { font-size: 15px; font-weight: 700; color: var(--navy); margin-bottom: 4px; }
+    .pkg-meta { display: flex; gap: 12px; flex-wrap: wrap; }
+    .pkg-badge {
+      font-size: 11px; font-weight: 700;
+      padding: 3px 10px; border-radius: 20px;
+      letter-spacing: 0.5px;
+    }
+    .badge-pilgrimage { background: #fef3c7; color: #92400e; }
+    .badge-heritage { background: #ede9fe; color: #5b21b6; }
+    .badge-scenic { background: #d1fae5; color: #065f46; }
+    .badge-adventure { background: #fee2e2; color: #991b1b; }
+    .badge-wildlife { background: #dcfce7; color: #166534; }
+    .badge-beach { background: #dbeafe; color: #1e40af; }
+
+    .pkg-price { font-size: 14px; color: var(--gold); font-weight: 700; }
+    .pkg-duration { font-size: 12px; color: var(--muted); }
+
+    .pkg-actions { display: flex; gap: 8px; flex-shrink: 0; }
+
+    /* ── EMPTY STATE ── */
+    .empty-state {
+      text-align: center; padding: 56px 24px;
+      color: var(--muted);
+    }
+    .empty-state .icon { font-size: 48px; margin-bottom: 16px; }
+    .empty-state p { font-size: 15px; margin-bottom: 20px; }
+
+    /* ── TOAST ── */
+    .toast {
+      position: fixed;
+      bottom: 28px; right: 28px;
+      background: var(--navy);
+      color: white;
+      padding: 14px 22px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      display: flex; align-items: center; gap: 10px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+      transform: translateY(80px);
+      opacity: 0;
+      transition: all 0.4s cubic-bezier(0.34,1.56,0.64,1);
+      z-index: 9999;
+    }
+    .toast.show { transform: translateY(0); opacity: 1; }
+    .toast.success { background: var(--success); }
+    .toast.error { background: var(--danger); }
+
+    /* ── MODAL ── */
+    .modal-overlay {
+      position: fixed; inset: 0;
+      background: rgba(10,37,64,0.5);
+      backdrop-filter: blur(4px);
+      z-index: 200;
+      display: none; align-items: center; justify-content: center;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal {
+      background: white;
+      border-radius: 16px;
+      padding: 32px;
+      width: 90%;
+      max-width: 520px;
+      box-shadow: 0 24px 64px rgba(0,0,0,0.2);
+      animation: popIn 0.3s cubic-bezier(0.34,1.56,0.64,1);
+    }
+    @keyframes popIn {
+      from { transform: scale(0.85); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+    .modal h3 { font-size: 18px; font-weight: 800; color: var(--navy); margin-bottom: 8px; }
+    .modal p { color: var(--muted); font-size: 14px; margin-bottom: 24px; }
+    .modal-actions { display: flex; gap: 12px; justify-content: flex-end; }
+
+    /* ── COPY CODE ── */
+    .code-output {
+      background: #0f172a;
+      color: #94a3b8;
+      border-radius: 10px;
+      padding: 20px;
+      font-family: monospace;
+      font-size: 13px;
+      line-height: 1.7;
+      max-height: 300px;
+      overflow-y: auto;
+      white-space: pre-wrap;
+      word-break: break-all;
+      margin-bottom: 12px;
+    }
+    .code-output .tag { color: #7dd3fc; }
+    .code-output .attr { color: #fbbf24; }
+    .code-output .val { color: #86efac; }
+    .code-output .text { color: #e2e8f0; }
+
+    /* ── HOW-TO STEPS ── */
+    .steps { display: flex; flex-direction: column; gap: 0; }
+    .step {
+      display: flex; gap: 16px; align-items: flex-start;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .step:last-child { border-bottom: none; }
+    .step-num {
+      width: 32px; height: 32px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      color: white; font-weight: 800; font-size: 14px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .step-text h4 { font-size: 14px; font-weight: 700; color: var(--navy); margin-bottom: 4px; }
+    .step-text p { font-size: 13px; color: var(--muted); line-height: 1.6; }
+
+    /* tag list */
+    .tag-list { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+    .tag-chip {
+      background: var(--gold-pale);
+      color: var(--gold);
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    /* image url preview */
+    .img-preview {
+      width: 100%; height: 120px;
+      border-radius: 8px;
+      object-fit: cover;
+      margin-top: 8px;
+      display: none;
+      border: 2px solid var(--border);
+    }
+
+    @media (max-width: 768px) {
+      .sidebar { width: 200px; }
+      .main { margin-left: 200px; }
+      .stats-row { grid-template-columns: 1fr 1fr; }
+      .form-grid { grid-template-columns: 1fr; }
+      .form-group.full { grid-column: span 1; }
+      .content { padding: 20px; }
+    }
+    @media (max-width: 560px) {
+      .sidebar { display: none; }
+      .main { margin-left: 0; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="layout">
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-logo">
+        <div class="brand-v">V</div>
+        <div class="brand-name">
+          <strong>VACHRAJ</strong>
+          <span>ADMIN PANEL</span>
+        </div>
+      </div>
+    </div>
+
+    <p class="sidebar-label">Manage</p>
+    <ul class="sidebar-nav">
+      <li><a href="#" class="active" onclick="showSection('packages')">🗺️ &nbsp;Packages</a></li>
+      <li><a href="#" onclick="showSection('add')">➕ &nbsp;Add New Package</a></li>
+      <li><a href="#" onclick="showSection('howto')">📖 &nbsp;How To Use</a></li>
+    </ul>
+
+    <p class="sidebar-label">Website</p>
+    <ul class="sidebar-nav">
+      <li><a href="index.html" target="_blank">🌐 &nbsp;View Website</a></li>
+    </ul>
+
+    <div class="sidebar-footer">
+      <p>Vachraj Tour & Travel<br>Admin Panel v1.0</p>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <div class="main">
+    <div class="topbar">
+      <div>
+        <h1 id="pageTitle">📦 Manage Packages</h1>
+      </div>
+      <div class="topbar-right">
+        <a href="index.html" target="_blank" class="view-site-btn">🌐 View Website</a>
+        <button class="btn btn-gold" onclick="showSection('add')">➕ Add Package</button>
+      </div>
+    </div>
+
+    <div class="content">
+      <!-- STATS -->
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="stat-icon gold">🗺️</div>
+          <div class="stat-info"><p>Total Packages</p><strong id="totalCount">6</strong></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon blue">🕌</div>
+          <div class="stat-info"><p>Pilgrimage</p><strong id="pilgrimageCount">0</strong></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon green">🌿</div>
+          <div class="stat-info"><p>Scenic</p><strong id="scenicCount">0</strong></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon red">🏰</div>
+          <div class="stat-info"><p>Heritage</p><strong id="heritageCount">0</strong></div>
+        </div>
+      </div>
+
+      <!-- PACKAGES LIST SECTION -->
+      <div id="section-packages" class="section">
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>All Tour Packages</h2>
+              <p>Manage, edit or delete packages shown on the website</p>
+            </div>
+            <button class="btn btn-gold" onclick="showSection('add')">➕ Add New</button>
+          </div>
+          <div class="panel-body">
+            <div class="packages-grid" id="packagesList"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ADD PACKAGE SECTION -->
+      <div id="section-add" class="section" style="display:none;">
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h2 id="formTitle">➕ Add New Package</h2>
+              <p>Fill in the details below to add a new tour package</p>
+            </div>
+          </div>
+          <div class="panel-body">
+            <form onsubmit="savePackage(event)">
+              <div class="form-grid">
+                <div class="form-group">
+                  <label>Package Name *</label>
+                  <input type="text" id="f-name" placeholder="e.g. Vaishno Devi Yatra" required>
+                </div>
+                <div class="form-group">
+                  <label>Category *</label>
+                  <select id="f-type" required>
+                    <option value="">Select type</option>
+                    <option value="pilgrimage">🕌 Pilgrimage</option>
+                    <option value="heritage">🏰 Heritage</option>
+                    <option value="scenic">🌿 Scenic</option>
+                    <option value="adventure">🏔️ Adventure</option>
+                    <option value="wildlife">🦁 Wildlife</option>
+                    <option value="beach">🏖️ Beach</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label>Duration</label>
+                  <input type="text" id="f-duration" placeholder="e.g. 5 Days / 4 Nights">
+                </div>
+                <div class="form-group">
+                  <label>Starting Price (₹)</label>
+                  <input type="text" id="f-price" placeholder="e.g. ₹8,500 per person">
+                </div>
+                <div class="form-group full">
+                  <label>Short Description *</label>
+                  <textarea id="f-desc" rows="3" placeholder="Describe the tour in 1-2 sentences..." required></textarea>
+                </div>
+                <div class="form-group full">
+                  <label>Image URL (optional)</label>
+                  <input type="url" id="f-img" placeholder="https://images.unsplash.com/..." oninput="previewImg(this)">
+                  <img id="img-preview" class="img-preview" alt="Preview">
+                </div>
+                <div class="form-group full">
+                  <label>Emoji Icon (pick one)</label>
+                  <div class="tag-list" id="emojiPicker">
+                    <span class="tag-chip" onclick="pickEmoji('🕌')">🕌 Temple</span>
+                    <span class="tag-chip" onclick="pickEmoji('⛰️')">⛰️ Mountain</span>
+                    <span class="tag-chip" onclick="pickEmoji('🏖️')">🏖️ Beach</span>
+                    <span class="tag-chip" onclick="pickEmoji('🌊')">🌊 Backwaters</span>
+                    <span class="tag-chip" onclick="pickEmoji('🏰')">🏰 Heritage</span>
+                    <span class="tag-chip" onclick="pickEmoji('🦁')">🦁 Wildlife</span>
+                    <span class="tag-chip" onclick="pickEmoji('🌿')">🌿 Nature</span>
+                    <span class="tag-chip" onclick="pickEmoji('✨')">✨ Special</span>
+                    <span class="tag-chip" onclick="pickEmoji('🙏')">🙏 Spiritual</span>
+                    <span class="tag-chip" onclick="pickEmoji('🚂')">🚂 Journey</span>
+                  </div>
+                  <input type="text" id="f-emoji" value="🗺️" placeholder="🗺️" style="margin-top:10px; width:80px; text-align:center; font-size:20px;">
+                </div>
+              </div>
+              <div class="form-actions">
+                <button type="submit" class="btn btn-gold">💾 Save Package</button>
+                <button type="button" class="btn btn-outline" onclick="showSection('packages')">Cancel</button>
+                <button type="reset" class="btn btn-outline" onclick="clearForm()">🔄 Clear Form</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- HOW TO USE SECTION -->
+      <div id="section-howto" class="section" style="display:none;">
+        <div class="panel">
+          <div class="panel-header">
+            <div><h2>📖 How To Use This Admin Panel</h2><p>Simple steps for the website owner</p></div>
+          </div>
+          <div class="panel-body">
+            <div class="steps">
+              <div class="step">
+                <div class="step-num">1</div>
+                <div class="step-text">
+                  <h4>Open Admin Panel</h4>
+                  <p>Open the file <strong>admin.html</strong> in your browser (Chrome, Edge, or Firefox). Keep both <code>admin.html</code> and <code>index.html</code> in the same folder.</p>
+                </div>
+              </div>
+              <div class="step">
+                <div class="step-num">2</div>
+                <div class="step-text">
+                  <h4>Click "Add New Package"</h4>
+                  <p>Click the gold <strong>+ Add New Package</strong> button in the top right corner or in the sidebar menu.</p>
+                </div>
+              </div>
+              <div class="step">
+                <div class="step-num">3</div>
+                <div class="step-text">
+                  <h4>Fill the Form</h4>
+                  <p>Enter the package name, category (Pilgrimage / Heritage / Scenic etc.), duration, price, and a short description. Pick an emoji icon. Optionally paste an image link from Google.</p>
+                </div>
+              </div>
+              <div class="step">
+                <div class="step-num">4</div>
+                <div class="step-text">
+                  <h4>Click "Save Package"</h4>
+                  <p>Click the gold <strong>Save Package</strong> button. The package will appear instantly in your list below. Your data is saved in this browser.</p>
+                </div>
+              </div>
+              <div class="step">
+                <div class="step-num">5</div>
+                <div class="step-text">
+                  <h4>Get the HTML Code</h4>
+                  <p>Click <strong>"Copy Code"</strong> on any package card to get the ready-made HTML code for that package. Send this code to your web developer or to Claude to paste into the main website.</p>
+                </div>
+              </div>
+              <div class="step">
+                <div class="step-num">6</div>
+                <div class="step-text">
+                  <h4>To Remove a Package</h4>
+                  <p>Click the red <strong>🗑️ Delete</strong> button on the package card. Confirm deletion in the popup.</p>
+                </div>
+              </div>
+            </div>
+
+            <div style="background:var(--gold-pale);border-radius:12px;padding:20px;margin-top:24px;border:1px solid rgba(201,146,42,0.2);">
+              <h4 style="color:var(--navy);font-size:15px;margin-bottom:8px;">💡 Tip for getting an image link</h4>
+              <p style="font-size:13px;color:var(--muted);line-height:1.7;">Go to <strong>Google Images</strong>, search for the destination (e.g. "Char Dham Yatra"), right-click any image → <strong>"Open image in new tab"</strong> → copy the URL from the address bar and paste it in the Image URL field.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- DELETE MODAL -->
+<div class="modal-overlay" id="deleteModal">
+  <div class="modal">
+    <h3>🗑️ Delete Package?</h3>
+    <p>Are you sure you want to delete <strong id="deletePackageName"></strong>? This cannot be undone.</p>
+    <div class="modal-actions">
+      <button class="btn btn-outline" onclick="closeModal()">Cancel</button>
+      <button class="btn btn-danger" onclick="confirmDelete()">Yes, Delete</button>
+    </div>
+  </div>
+</div>
+
+<!-- CODE MODAL -->
+<div class="modal-overlay" id="codeModal">
+  <div class="modal" style="max-width:640px;">
+    <h3>📋 HTML Code for This Package</h3>
+    <p>Copy this code and send it to your developer or to Claude to add it to the website.</p>
+    <div class="code-output" id="codeOutput"></div>
+    <div class="modal-actions">
+      <button class="btn btn-outline" onclick="document.getElementById('codeModal').classList.remove('open')">Close</button>
+      <button class="btn btn-gold" onclick="copyCode()">📋 Copy Code</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ── DATA STORE (localStorage) ──
+const STORE_KEY = 'vachraj_packages';
+
+const DEFAULT_PACKAGES = [
+  { id: 1, name: 'Char Dham Yatra', type: 'pilgrimage', duration: '12 Days / 11 Nights', price: '₹18,000/person', desc: 'Embark on a sacred journey to Yamunotri, Gangotri, Kedarnath and Badrinath — the four holiest shrines of Uttarakhand.', emoji: '🕌', img: 'https://images.unsplash.com/photo-1616510196620-6dc1f2e4a8f8?w=400&h=200&fit=crop' },
+  { id: 2, name: 'Rajasthan Heritage Tour', type: 'heritage', duration: '7 Days / 6 Nights', price: '₹12,500/person', desc: 'Experience magnificent forts, golden palaces, vibrant culture and royal heritage of Rajasthan.', emoji: '🏰', img: 'https://images.unsplash.com/photo-1524492412937-b28074a5d7da?w=400&h=200&fit=crop' },
+  { id: 3, name: 'Kerala Backwaters', type: 'scenic', duration: '5 Days / 4 Nights', price: '₹10,000/person', desc: 'Cruise through serene backwaters, lush green hills and tropical beaches of God\'s Own Country.', emoji: '🌊', img: 'https://images.unsplash.com/photo-1586500036706-41963de24d8b?w=400&h=200&fit=crop' },
+  { id: 4, name: 'Taj Mahal & Agra', type: 'heritage', duration: '3 Days / 2 Nights', price: '₹6,000/person', desc: 'Visit the eternal symbol of love and explore Agra\'s magnificent Mughal architecture.', emoji: '🏰', img: 'https://images.unsplash.com/photo-1564507592333-c60657ff8afd?w=400&h=200&fit=crop' },
+  { id: 5, name: 'Himalayan Adventure', type: 'scenic', duration: '8 Days / 7 Nights', price: '₹14,000/person', desc: 'Journey through breathtaking valleys, snow-capped peaks and tranquil Himalayan hill stations.', emoji: '⛰️', img: 'https://images.unsplash.com/photo-1548013146-72479768bada?w=400&h=200&fit=crop' },
+  { id: 6, name: 'Jyotirlinga Circuit', type: 'pilgrimage', duration: '15 Days / 14 Nights', price: '₹22,000/person', desc: 'Visit all 12 sacred Jyotirlinga shrines of Lord Shiva across India — starting from Somnath.', emoji: '🙏', img: 'https://images.unsplash.com/photo-1529260830199-42c24126f198?w=400&h=200&fit=crop' },
+];
+
+function loadPackages() {
+  const raw = localStorage.getItem(STORE_KEY);
+  return raw ? JSON.parse(raw) : DEFAULT_PACKAGES;
+}
+
+function savePackages(pkgs) {
+  localStorage.setItem(STORE_KEY, JSON.stringify(pkgs));
+}
+
+// ── RENDER ──
+function renderPackages() {
+  const pkgs = loadPackages();
+  const list = document.getElementById('packagesList');
+
+  updateCounts(pkgs);
+
+  if (pkgs.length === 0) {
+    list.innerHTML = `<div class="empty-state">
+      <div class="icon">📭</div>
+      <p>No packages yet. Click <strong>Add New Package</strong> to get started!</p>
+      <button class="btn btn-gold" onclick="showSection('add')">➕ Add First Package</button>
+    </div>`;
+    return;
+  }
+
+  list.innerHTML = pkgs.map(p => `
+    <div class="pkg-card" id="pkg-${p.id}">
+      <div class="pkg-thumb">
+        ${p.img ? `<img src="${p.img}" alt="${p.name}" onerror="this.parentElement.innerHTML='${p.emoji}'">` : p.emoji}
+      </div>
+      <div class="pkg-info">
+        <h3>${p.name}</h3>
+        <div class="pkg-meta">
+          <span class="pkg-badge badge-${p.type}">${typeLabel(p.type)}</span>
+          ${p.duration ? `<span class="pkg-duration">🕒 ${p.duration}</span>` : ''}
+          ${p.price ? `<span class="pkg-price">${p.price}</span>` : ''}
+        </div>
+        <p style="font-size:13px;color:var(--muted);margin-top:6px;line-height:1.5;">${p.desc}</p>
+      </div>
+      <div class="pkg-actions">
+        <button class="btn btn-sm btn-outline" onclick="showCode(${p.id})" title="Get HTML code">📋 Code</button>
+        <button class="btn btn-sm btn-outline" onclick="editPackage(${p.id})" title="Edit">✏️ Edit</button>
+        <button class="btn btn-sm btn-danger" onclick="openDeleteModal(${p.id})" title="Delete">🗑️</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function typeLabel(type) {
+  const labels = { pilgrimage: '🕌 Pilgrimage', heritage: '🏰 Heritage', scenic: '🌿 Scenic', adventure: '🏔️ Adventure', wildlife: '🦁 Wildlife', beach: '🏖️ Beach' };
+  return labels[type] || type;
+}
+
+function updateCounts(pkgs) {
+  document.getElementById('totalCount').textContent = pkgs.length;
+  document.getElementById('pilgrimageCount').textContent = pkgs.filter(p => p.type === 'pilgrimage').length;
+  document.getElementById('scenicCount').textContent = pkgs.filter(p => p.type === 'scenic').length;
+  document.getElementById('heritageCount').textContent = pkgs.filter(p => p.type === 'heritage').length;
+}
+
+// ── SECTIONS ──
+function showSection(name) {
+  document.querySelectorAll('.section').forEach(s => s.style.display = 'none');
+  document.getElementById(`section-${name}`).style.display = 'block';
+
+  const titles = { packages: '📦 Manage Packages', add: '➕ Add New Package', howto: '📖 How To Use' };
+  document.getElementById('pageTitle').textContent = titles[name] || '';
+
+  document.querySelectorAll('.sidebar-nav a').forEach(a => a.classList.remove('active'));
+  const map = { packages: 0, add: 1, howto: 2 };
+  const links = document.querySelectorAll('.sidebar-nav a');
+  if (links[map[name]]) links[map[name]].classList.add('active');
+
+  if (name === 'packages') renderPackages();
+  if (name === 'add') {
+    // reset to add mode if not editing
+    if (!editingId) { clearForm(); document.getElementById('formTitle').textContent = '➕ Add New Package'; }
+  }
+}
+
+// ── SAVE ──
+let editingId = null;
+
+function savePackage(e) {
+  e.preventDefault();
+  const pkgs = loadPackages();
+
+  const pkg = {
+    id: editingId || Date.now(),
+    name: document.getElementById('f-name').value.trim(),
+    type: document.getElementById('f-type').value,
+    duration: document.getElementById('f-duration').value.trim(),
+    price: document.getElementById('f-price').value.trim(),
+    desc: document.getElementById('f-desc').value.trim(),
+    img: document.getElementById('f-img').value.trim(),
+    emoji: document.getElementById('f-emoji').value.trim() || '🗺️',
+  };
+
+  if (editingId) {
+    const idx = pkgs.findIndex(p => p.id === editingId);
+    if (idx !== -1) pkgs[idx] = pkg;
+    editingId = null;
+  } else {
+    pkgs.push(pkg);
+  }
+
+  savePackages(pkgs);
+  showToast('✅ Package saved successfully!', 'success');
+  clearForm();
+  showSection('packages');
+}
+
+function editPackage(id) {
+  const pkgs = loadPackages();
+  const p = pkgs.find(p => p.id === id);
+  if (!p) return;
+  editingId = id;
+  document.getElementById('f-name').value = p.name;
+  document.getElementById('f-type').value = p.type;
+  document.getElementById('f-duration').value = p.duration || '';
+  document.getElementById('f-price').value = p.price || '';
+  document.getElementById('f-desc').value = p.desc;
+  document.getElementById('f-img').value = p.img || '';
+  document.getElementById('f-emoji').value = p.emoji || '🗺️';
+  previewImg(document.getElementById('f-img'));
+  document.getElementById('formTitle').textContent = '✏️ Edit Package';
+  showSection('add');
+}
+
+function clearForm() {
+  ['f-name','f-type','f-duration','f-price','f-desc','f-img'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.value = '';
+  });
+  document.getElementById('f-emoji').value = '🗺️';
+  document.getElementById('img-preview').style.display = 'none';
+  editingId = null;
+}
+
+// ── DELETE ──
+let deleteId = null;
+
+function openDeleteModal(id) {
+  deleteId = id;
+  const pkgs = loadPackages();
+  const p = pkgs.find(p => p.id === id);
+  document.getElementById('deletePackageName').textContent = p ? p.name : '';
+  document.getElementById('deleteModal').classList.add('open');
+}
+
+function closeModal() {
+  document.getElementById('deleteModal').classList.remove('open');
+  deleteId = null;
+}
+
+function confirmDelete() {
+  if (!deleteId) return;
+  let pkgs = loadPackages();
+  pkgs = pkgs.filter(p => p.id !== deleteId);
+  savePackages(pkgs);
+  closeModal();
+  renderPackages();
+  showToast('🗑️ Package deleted.', 'error');
+}
+
+// ── CODE ──
+function showCode(id) {
+  const pkgs = loadPackages();
+  const p = pkgs.find(p => p.id === id);
+  if (!p) return;
+
+  const badgeClass = `badge-${p.type}`;
+  const imgHtml = p.img
+    ? `<img class="dest-img" src="${p.img}" alt="${p.name}">`
+    : `<div style="height:220px;background:linear-gradient(135deg,#0a2540,#1e4976);display:flex;align-items:center;justify-content:center;font-size:56px;">${p.emoji}</div>`;
+
+  const code = `<div class="dest-card">
+  <div class="dest-img-wrap">
+    ${imgHtml}
+    <span class="dest-type">${typeLabel(p.type)}</span>
+  </div>
+  <div class="dest-body">
+    <h3>${p.name}</h3>
+    ${p.duration ? `<p style="color:var(--gold);font-size:13px;font-weight:700;margin-bottom:6px;">🕒 ${p.duration} ${p.price ? '&nbsp;|&nbsp; ' + p.price : ''}</p>` : ''}
+    <p>${p.desc}</p>
+    <a href="#contact" class="btn-explore">Explore Now →</a>
+  </div>
+</div>`;
+
+  document.getElementById('codeOutput').textContent = code;
+  document.getElementById('codeModal').classList.add('open');
+}
+
+function copyCode() {
+  const code = document.getElementById('codeOutput').textContent;
+  navigator.clipboard.writeText(code).then(() => {
+    showToast('📋 Code copied to clipboard!', 'success');
+    document.getElementById('codeModal').classList.remove('open');
+  });
+}
+
+// ── HELPERS ──
+function pickEmoji(e) { document.getElementById('f-emoji').value = e; }
+
+function previewImg(input) {
+  const preview = document.getElementById('img-preview');
+  if (input.value) {
+    preview.src = input.value;
+    preview.style.display = 'block';
+    preview.onerror = () => preview.style.display = 'none';
+  } else {
+    preview.style.display = 'none';
+  }
+}
+
+function showToast(msg, type = '') {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = 'toast show ' + type;
+  setTimeout(() => t.className = 'toast', 3000);
+}
+
+// Click outside modal to close
+document.querySelectorAll('.modal-overlay').forEach(overlay => {
+  overlay.addEventListener('click', e => {
+    if (e.target === overlay) overlay.classList.remove('open');
+  });
+});
+
+// Init
+renderPackages();
+</script>
+</body>
+</html>
